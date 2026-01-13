@@ -1,0 +1,17 @@
+# JetBrains Rider
+.idea/
+*.user
+*.DotSettings.user
+
+# .NET
+bin/
+obj/
+
+# macOS
+.DS_Store
+
+# Android
+*.keystore
+
+# Logs
+*.log
