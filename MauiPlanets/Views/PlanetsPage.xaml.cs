@@ -12,13 +12,18 @@ public partial class PlanetsPage : ContentPage
 		InitializeComponent();
 	}
 
-    protected override void OnAppearing()
-    {
-        base.OnAppearing();
+	protected override void OnAppearing()
+	{
+		base.OnAppearing();
 
-		lstPopularPlanets.ItemsSource = PlanetsServices.GetFeaturedPlanets();
-		lstAllPlanets.ItemsSource = PlanetsServices.GetAllPlanets();
-    }
+		var featured = PlanetsServices.GetFeaturedPlanets();
+		var all = PlanetsServices.GetAllPlanets();
+
+		System.Diagnostics.Debug.WriteLine($"FEATURED: {featured.Count}, ALL: {all.Count}");
+
+		lstPopularPlanets.ItemsSource = featured;
+		lstAllPlanets.ItemsSource = all;
+	}
 
 	async void Planets_SelectionChanged(System.Object sender, Microsoft.Maui.Controls.SelectionChangedEventArgs e)
 	{
