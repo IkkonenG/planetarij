@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="MauiPlanets.Views.PlanetDetailsPage"
-             Title="PlanetDetailsPage">
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:MauiPlanets.Models"
+    x:Class="MauiPlanets.Views.PlanetDetailsPage"
+    x:DataType="models:Planet"
+    Title="PlanetDetailsPage">
+
     <ContentPage.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
             <GradientStop Color="#666" Offset="0.0"/>
@@ -10,10 +14,9 @@
         </LinearGradientBrush>
     </ContentPage.Background>
 
-    <Grid
-        Margin="24,52,24,0"
-        ColumnDefinitions="*,*"
-        RowDefinitions="Auto,*">
+    <Grid Margin="24,52,24,0"
+          ColumnDefinitions="*,*"
+          RowDefinitions="Auto,*">
 
         <ImageButton
             WidthRequest="24"
@@ -34,7 +37,6 @@
             HorizontalOptions="End"
             VerticalOptions="Center"/>
 
-        <!--Main Content scrollview-->
         <ScrollView
             Grid.Row="1"
             Grid.Column="0"
@@ -43,68 +45,79 @@
             VerticalScrollBarVisibility="Never"
             Margin="0,16,0,0">
 
-            <VerticalStackLayout
-                Spacing="18">
+            <VerticalStackLayout Spacing="18">
 
-                <!--Planet Image-->
-                <Image 
+                <!-- Planet Image -->
+                <Image
                     Source="{Binding HeroImage}"
                     Aspect="AspectFit"
                     HorizontalOptions="Fill"
                     HeightRequest="240"
                     Margin="24,0" />
 
-                <!--Planet name-->
-                <Label 
+                <!-- Title -->
+                <Label
                     Margin="0,-24,0,0"
                     Style="{StaticResource AllPlanetHeaderSubtitleStyle}"
                     Text="{Binding Name}"/>
-                <!--Planet Subtitle-->
-                <Label 
+
+                <Label
                     Margin="0,-24,0,0"
                     Style="{StaticResource PlanetHeaderSubtitleStyle}"
                     Text="{Binding Subtitle}"/>
 
-                <!--Divider-->
-                <Rectangle 
+                <!-- ✅ NASA button -->
+                <Button
+                    Text="Open on NASA"
+                    Style="{StaticResource ButtonStyle}"
+                    HorizontalOptions="Start"
+                    Padding="24,0"
+                    Clicked="OnNasaClicked"
+                    />
+
+                <!-- Divider -->
+                <Rectangle
                     HorizontalOptions="Fill"
                     HeightRequest="2"
                     Stroke="Transparent"
                     Fill="{StaticResource LightBorderColor}"/>
 
-                <!--Planet info-->
-                <Label 
+                <!-- Description -->
+                <Label
                     LineBreakMode="WordWrap"
                     Style="{StaticResource PlanetDetailsTextStyle}"
                     Text="{Binding Description}"/>
 
-                <!--Planet images-->
-                <Label 
+                <!-- Gallery -->
+                <Label
                     Style="{StaticResource FeaturedPlanetHeaderSubtitleStyle}"
                     Text="Gallery"/>
+
                 <CollectionView
                     Margin="0,-6,0,0"
                     HeightRequest="400"
-                    WidthRequest="400"
                     ItemsSource="{Binding Images}">
 
                     <CollectionView.ItemsLayout>
-                        <LinearItemsLayout
-                            Orientation="Vertical"
-                            ItemSpacing="16">
-                        </LinearItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="16"/>
                     </CollectionView.ItemsLayout>
+
                     <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <Image
-                                Source="Binding ."
-                                Aspect="AspectFill"
-                                HorizontalOptions="Center"
-                                VerticalOptions="Center">
-                            </Image>
+                        <DataTemplate x:DataType="x:String">
+                            <Border Stroke="Transparent" StrokeThickness="0">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="18"/>
+                                </Border.StrokeShape>
+
+                                <Image
+                                    Source="{Binding .}"
+                                    Aspect="AspectFill"
+                                    HeightRequest="220"/>
+                            </Border>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
+
             </VerticalStackLayout>
         </ScrollView>
     </Grid>
